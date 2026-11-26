@@ -1,0 +1,6 @@
+ID;NAME;STATUS
+1;Alice Smith;ACTIVE
+2;Bob Jones;INACTIVE
+3;Invalid Name!;PENDING
+4;;ACTIVE
+5;Eve;UNKNOWN

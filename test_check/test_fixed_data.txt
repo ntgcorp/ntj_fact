@@ -1,0 +1,5 @@
+00001Alice Smith         ACTIVE              
+00002Bob Jones           INACTIVE            
+00003Invalid Name@       PENDING             
+00004                    ACTIVE               
+00005Eve                 UNKNOWN              

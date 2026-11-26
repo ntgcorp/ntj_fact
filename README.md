@@ -76,6 +76,24 @@ and row/column sizes. Destination sheet QueryTables are normalized to plain tabl
 - `FILE.OUT.XLS`: output file (`.xls` or `.xlsx`, any case).
 - Returns copied-row count + output file.
 
+**`CHECK`** — verifies integrity and correctness of a data file
+(`FIXED`, `CSV` or `XLSX`) against per-field validation rules.
+The outcome is written to a LOG file.
+- `TYPE`: `FIXED` | `CSV` | `XLSX` (required)
+- `RECLEN`: record length (required if `TYPE=FIXED`)
+- `SHEET`: sheet name (required if `TYPE=XLSX`)
+- `FIELDS`: comma-separated list of field names (required)
+- `FIELD.<name>.TYPE`: `I`|`F`|`S`|`B`|`DA`|`D0`
+- `FIELD.<name>.LEN`: field length (`FIXED` only)
+- `FIELD.<name>.REQ`: `TRUE`|`FALSE` (required field)
+- `FIELD.<name>.GRPS`: allowed ASCII groups (`CTR1`, `SYM1`, `NUMB`, `SYM2`, `CASU`, `SYM3`, `CASL`, `SYM4`, `CTR2`, `EXTR`)
+- `FIELD.<name>.RANGE`: numeric range `MIN:MAX`
+- `FIELD.<name>.CODES`: allowed string values (comma-separated)
+- `FILE.IN.DATA`: single data file to check
+- `FILE.IN.<N>`: multiple files `FILE.IN.1`, `FILE.IN.2`, ...
+- `MODE`: `CONTINUE` (default) | `EXIT`
+- `LOG`: log file (required)
+
 ### Commands — databases (`ntj_fact_db.py`, spec: `prompt_ntj_fact_db.md`)
 
 Each DB is opened by a `DB.OPEN` job holding all its params (`DB.ID` unique,
@@ -221,6 +239,9 @@ DB.ID=ANAG
   uppercase extensions (`.XLS`, `.XLSX`) are accepted.
   DB drivers per `TYPE` (checked up front with explicit install message):
   `sqlite3` stdlib, `pyodbc`, `oracledb`, `psycopg`, `pymysql`.
+- Full manuals:
+  - **[ntj_fact_man_en.md](ntj_fact_man_en.md)** — User manual in English
+  - **[ntj_fact_man_it.md](ntj_fact_man_it.md)** — Manuale utente in italiano
 - Specs: `Prompt_ntj_fact.md` (files, binding), `prompt_ntj_fact_db.md` (databases).
   Known issues/limits: `ntj_fact_problems.md`.
 
@@ -300,6 +321,24 @@ a tabelle semplici.
   esiste già viene svuotato e riempito, mai accodato.
 - `FILE.OUT.XLS`: file di output (`.xls` o `.xlsx`, maiuscolo o minuscolo).
 - Ritorna il numero di righe copiate + file di output.
+
+**`CHECK`** — verifica integrita' e correttezza di un file di dati
+(`FIXED`, `CSV` o `XLSX`) rispetto a regole di validazione per campo.
+L'esito viene scritto in un file di LOG.
+- `TYPE`: `FIXED` | `CSV` | `XLSX` (obbligatorio)
+- `RECLEN`: lunghezza record (obbligatorio se `TYPE=FIXED`)
+- `SHEET`: nome sheet (obbligatorio se `TYPE=XLSX`)
+- `FIELDS`: elenco campi separati da virgola (obbligatorio)
+- `FIELD.<nome>.TYPE`: `I`|`F`|`S`|`B`|`DA`|`D0`
+- `FIELD.<nome>.LEN`: lunghezza campo (solo `FIXED`)
+- `FIELD.<nome>.REQ`: `TRUE`|`FALSE` (campo richiesto)
+- `FIELD.<nome>.GRPS`: gruppi ASCII ammessi (`CTR1`, `SYM1`, `NUMB`, `SYM2`, `CASU`, `SYM3`, `CASL`, `SYM4`, `CTR2`, `EXTR`)
+- `FIELD.<nome>.RANGE`: range numerico `MIN:MAX`
+- `FIELD.<nome>.CODES`: valori ammessi per stringhe (elenco separato da virgola)
+- `FILE.IN.DATA`: file di dati singolo da verificare
+- `FILE.IN.<N>`: file multipli `FILE.IN.1`, `FILE.IN.2`, ...
+- `MODE`: `CONTINUE` (default) | `EXIT`
+- `LOG`: file di log (obbligatorio)
 
 ### Comandi — database (`ntj_fact_db.py`, specifica: `prompt_ntj_fact_db.md`)
 
